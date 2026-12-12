@@ -20,6 +20,7 @@
 #include <openkal/stream.h>
 
 #include "dos.h"
+#include "general.h"
 
 namespace {
 
@@ -343,7 +344,7 @@ int kal_fs_open(kal_dir base, const char* name, kal_uintptr len, kal_uintptr fla
     return kal_ok;
 }
 
-void kal_fs_close_dir(kal_dir d) {
+void okdos_fs_close_dir(kal_dir d) {
     if (directory* p = dir_of(d)) {
         for (int i = 0; i < g_preopens; ++i)
             if (g_preopen_slot[i] == static_cast<int>(d.h - 1)) return;   // supplied: kept
@@ -352,7 +353,7 @@ void kal_fs_close_dir(kal_dir d) {
     }
 }
 
-void kal_fs_close_file(kal_file f) {
+void okdos_fs_close_file(kal_file f) {
     if (f.h < 5 || f.h >= 256) return;
     rm_regs r{};
     r.eax = 0x3e00; r.ebx = static_cast<u32>(f.h);
@@ -361,7 +362,7 @@ void kal_fs_close_file(kal_file f) {
     g_writable[f.h] = false;
 }
 
-kal_stream kal_fs_stream(kal_file f) { return kal_stream{f.h}; }
+kal_stream okdos_fs_stream(kal_file f) { return kal_stream{f.h}; }
 
 int kal_fs_seek(kal_file f, kal_i64 offset, int whence, kal_u64* result) {
     if (whence < 0 || whence > 2 || f.h < 5) return kal_err_invalid;
@@ -528,7 +529,7 @@ int kal_fs_set_modified_at(kal_dir base, const char* name, kal_uintptr len, kal_
     kal_file f{};
     if (int e = kal_fs_open(base, name, len, KAL_OPEN_READ, &f)) return e;
     const int r = kal_fs_set_modified(f, modified_ns);
-    kal_fs_close_file(f);
+    okdos_fs_close_file(f);
     return r;
 }
 

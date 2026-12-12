@@ -25,6 +25,7 @@
 #include <openkal/time.h>
 
 #include "dos.h"
+#include "general.h"
 
 namespace {
 
@@ -212,7 +213,7 @@ constexpr u32 kAtName = 0, kAtTail = 128, kAtBlock = 260, kAtFcb1 = 280, kAtFcb2
 
 extern "C" {
 
-kal_uintptr kal_process_props(void) {
+kal_uintptr okdos_process_props(void) {
     return KAL_PROCESS_PROP_RUNS_TO_END | KAL_PROCESS_PROP_EXIT_STATUS | KAL_PROCESS_PROP_STREAM_PASSING
          | KAL_PROCESS_PROP_NULL_STREAMS | KAL_PROCESS_PROP_ONE_STRING | KAL_PROCESS_PROP_BOUND_LIFETIME;
 }
@@ -394,10 +395,10 @@ int kal_process_wait(kal_process p, int* status, int* terminated) {
 
 int kal_process_terminate(kal_process p) { return row(p) ? kal_err_not_supported : kal_err_invalid; }
 
-void kal_process_close(kal_process p) { if (started* r = row(p)) r->used = false; }
+void okdos_process_close(kal_process p) { if (started* r = row(p)) r->used = false; }
 
-int kal_process_channel(kal_stream*, kal_stream*) { return kal_err_not_supported; }
-void kal_process_channel_close(kal_stream) {}
+int kal_process_pipe(kal_stream*, kal_stream*) { return kal_err_not_supported; }
+void okdos_pipe_close(kal_stream) {}
 
 const kal_u32* kal_process_stop_requested(void) { return nullptr; }
 int kal_process_end_as_requested(void) { return kal_err_invalid; }
@@ -436,7 +437,7 @@ int kal_process_info(kal_process p, kal_u32 wanted, kal_program_info* out) {
 
 int kal_process_job_enter(kal_job*) { return kal_err_not_supported; }
 int kal_process_job_terminate(kal_job) { return kal_err_not_supported; }
-void kal_process_job_close(kal_job) {}
+void okdos_job_close(kal_job) {}
 int kal_process_job_create(kal_job*, char*, kal_uintptr, kal_uintptr*) { return kal_err_not_supported; }
 int kal_process_job_open(const char*, kal_uintptr, kal_job*) { return kal_err_not_supported; }
 int kal_process_job_observe(kal_job, const char*, kal_uintptr, kal_u32*) { return kal_err_not_supported; }

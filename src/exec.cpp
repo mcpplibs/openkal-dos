@@ -1,3 +1,4 @@
+#include "general.h"
 // openkal.exec on DOS through DPMI: memory a program may execute, which a loader of images needs
 // (the ok-image runner, carried as a DOS program, places an image's code here).
 //
@@ -63,6 +64,6 @@ void kal_exec_free(void* p, kal_uintptr size) {
     if (p) kal_free(p, pages(size), kPage);
 }
 
-kal_uintptr kal_exec_props(void) { return KAL_EXEC_PROP_AVAILABLE; }
+kal_uintptr okdos_exec_props(void) { return KAL_EXEC_PROP_AVAILABLE; }
 
 }  // extern "C"

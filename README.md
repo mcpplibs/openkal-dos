@@ -1,3 +1,6 @@
+> [!WARNING]
+> This repository has moved to [openkal-org/openkal-dos](https://github.com/openkal-org/openkal-dos), where it is maintained; this one gets no new releases.
+
 # openkal-dos
 
 An implementation of [openkal][kal] on DOS, through a DPMI host.
